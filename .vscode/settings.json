@@ -70,5 +70,12 @@
         "tooltip": "PlatformIO: Rebuild IntelliSense Index",
         "commands": "platformio-ide.rebuildProjectIndex"
       }
-    ]
+    ],
+    "files.associations": {
+      "cstdint": "cpp",
+      "bitset": "cpp",
+      "string_view": "cpp",
+      "regex": "cpp",
+      "typeinfo": "cpp"
+    }
   }
