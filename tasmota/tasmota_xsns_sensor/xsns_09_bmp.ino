@@ -751,7 +751,7 @@ void Bme680Read(uint8_t bmp_idx)
   if (bsec_ready && (data.status & BME68X_GASM_VALID_MSK))
   {
 
-    bsec_input_t inputs[3];
+    bsec_input_t inputs[4];
     uint8_t n_in = 0;
 #include "esp_timer.h"
     const int64_t ts_ns = (int64_t)esp_timer_get_time() * 1000LL; // microseconds to nanoseconds
@@ -764,21 +764,25 @@ void Bme680Read(uint8_t bmp_idx)
 
     inputs[n_in].sensor_id = BSEC_INPUT_TEMPERATURE;
     inputs[n_in].signal = bmp_sensors[bmp_idx].bmp_temperature; // °C
+    inputs[n_in].signal_dimensions = 1;
     inputs[n_in].time_stamp = ts_ns;
     n_in++;
 
     inputs[n_in].sensor_id = BSEC_INPUT_HUMIDITY;
     inputs[n_in].signal = bmp_sensors[bmp_idx].bmp_humidity; // %RH
+    inputs[n_in].signal_dimensions = 1;
     inputs[n_in].time_stamp = ts_ns;
     n_in++;
 
     inputs[n_in].sensor_id = BSEC_INPUT_PRESSURE;
     inputs[n_in].signal = bmp_sensors[bmp_idx].bmp_pressure * 100.0f; // hPa -> Pa
+    inputs[n_in].signal_dimensions = 1;
     inputs[n_in].time_stamp = ts_ns;
     n_in++;
 
     inputs[n_in].sensor_id = BSEC_INPUT_GASRESISTOR;
     inputs[n_in].signal = bmp_sensors[bmp_idx].bmp_gas_resistance * 1000.0f; // kΩ -> Ohm
+    inputs[n_in].signal_dimensions = 1;
     inputs[n_in].time_stamp = ts_ns;
     n_in++;
 
